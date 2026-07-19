@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muhammad Javid Akthar — Mechanical & Manufacturing Engineer</title>
+<meta name="description" content="Portfolio of Muhammad Javid Akthar — Mechanical & Manufacturing Engineering undergraduate, University of Ruhuna. Automation, robotics and industrial design projects." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ═══════════════════════════════ VARIABLES ═══════════════════════════════ */
+:root{
+  --bg:        #0c0c0b;
+  --bg-2:      #151513;
+  --bg-3:      #1e1e1a;
+  --ink:       #f6f3ea;
+  --ink-soft:  #d3cdbe;
+  --ink-mute:  #9d9784;
+  --line:      rgba(255,255,255,0.11);
+  --line-strong: rgba(255,255,255,0.24);
+  --cyan:      #ECD06F;
+  --aqua:      #F3E09A;
+  --teal:      #E6C24E;
+  --glow:      rgba(236,208,111,0.45);
+  --glass:     rgba(255,255,255,0.045);
+  /* accent literals below are recolored globally to the Bazil yellow spectrum */
+  --font-display:'Bricolage Grotesque', sans-serif;
+  --font-body:  'DM Sans', sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════ RESET ═══════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:17px;}
+body{
+  background:
+    radial-gradient(1200px 700px at 78% -5%, rgba(236,208,111,0.10), transparent 60%),
+    radial-gradient(900px 600px at 10% 20%, rgba(230,194,78,0.06), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.loading{overflow:hidden;height:100vh;}
+body.lock{overflow:hidden;}
+a{color:inherit;}
+ul{list-style:none;}
+button{font:inherit;background:none;border:none;cursor:pointer;color:inherit;}
+img{max-width:100%;display:block;}
+::selection{background:var(--cyan);color:var(--bg);}
+
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:rgba(236,208,111,.35);border-radius:0;}
+
+/* custom cursor hides native on fine pointers */
+@media (hover:hover) and (pointer:fine){
+  html.cursor-active, html.cursor-active *{cursor:none !important;}
+  html.cursor-active input, html.cursor-active textarea{cursor:text !important;}
+}
+
+.container{max-width:1280px;margin:0 auto;padding:0 3.5rem;}
+section{position:relative;padding:7rem 0;z-index:1;}
+.section-alt{background:rgba(255,255,255,0.018);border-top:1px solid var(--line);border-bottom:1px solid var(--line);backdrop-filter:blur(3px);}
+
+/* ═══════════════════════════════ BACKGROUND LAYERS ═══════════════════════════════ */
+#bg-canvas{position:fixed;inset:0;z-index:-3;pointer-events:none;}
+.grain{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.scrim{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 50% 40%, transparent 40%, rgba(12,12,11,.55) 100%);}
+.cursor-glow{
+  position:fixed;top:0;left:0;width:560px;height:560px;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;z-index:-1;
+  background:radial-gradient(circle, rgba(236,208,111,.10), transparent 62%);
+}
+
+/* ═══════════════════════════════ LOADER ═══════════════════════════════ */
+#loader{position:fixed;inset:0;z-index:6000;display:grid;place-items:center;background:var(--bg);}
+.l-inner{text-align:center;width:min(280px,70vw);}
+.l-logo{font-family:var(--font-display);font-weight:800;font-size:2.4rem;letter-spacing:-.03em;}
+.l-logo em{color:var(--cyan);font-style:normal;}
+.l-bar{height:2px;background:rgba(255,255,255,.1);margin:1.4rem 0 .7rem;overflow:hidden;}
+.l-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--teal));box-shadow:0 0 14px var(--glow);}
+.l-pct{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-mute);letter-spacing:.15em;}
+
+/* ═══════════════════════════════ PROGRESS + CURSOR ═══════════════════════════════ */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;z-index:1001;background:linear-gradient(90deg,var(--cyan),var(--teal));box-shadow:0 0 12px var(--glow);}
+#cursor{
+  position:fixed;top:0;left:0;width:40px;height:40px;border:1px solid rgba(243,224,154,.6);
+  border-radius:50%;pointer-events:none;z-index:5000;display:grid;place-items:center;
+  transition:width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s;
+}
+#cursor.hover{width:66px;height:66px;background:rgba(236,208,111,.08);border-color:var(--cyan);}
+#cursor .cursor-label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.14em;color:var(--cyan);opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s;}
+#cursor.open .cursor-label{opacity:1;transform:scale(1);}
+#cursor-dot{position:fixed;top:0;left:0;width:5px;height:5px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:5001;box-shadow:0 0 8px var(--glow);}
+
+/* ─── section head ─── */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:4rem;flex-wrap:wrap;}
+.sec-eyebrow{display:flex;align-items:center;gap:.9rem;}
+.sec-num{font-family:var(--font-mono);font-size:.75rem;color:var(--cyan);letter-spacing:.1em;}
+.sec-title{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.2vw,3.4rem);letter-spacing:-.03em;line-height:1;}
+.sec-title em{color:var(--cyan);font-style:normal;text-shadow:0 0 30px var(--glow);}
+.sec-note{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-mute);letter-spacing:.04em;max-width:280px;text-align:right;}
+
+/* ═══════════════════════════════ NAV ═══════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.3rem 3.5rem;
+  background:rgba(12,12,11,0.5);
+  backdrop-filter:blur(18px) saturate(150%);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s, background .3s, box-shadow .3s;
+}
+#navbar.scrolled{border-bottom-color:var(--line);background:rgba(12,12,11,0.72);box-shadow:0 10px 40px rgba(0,0,0,.45);}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none;}
+.nav-logo em{color:var(--cyan);font-style:normal;}
+.nav-links{display:flex;gap:2.2rem;}
+.nav-links a{
+  font-family:var(--font-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;position:relative;padding-bottom:.2rem;color:var(--ink-soft);transition:color .2s;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--cyan);
+  transform:scaleX(0);transform-origin:right;transition:transform .3s;box-shadow:0 0 8px var(--glow);
+}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left;}
+.nav-cta{
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--cyan);padding:.55rem 1.3rem;text-decoration:none;transition:all .25s;color:var(--cyan);
+}
+.nav-cta:hover{background:var(--cyan);color:var(--bg);box-shadow:0 0 24px var(--glow);}
+.menu-btn{display:none;flex-direction:column;gap:5px;padding:.5rem;}
+.menu-btn span{width:22px;height:2px;background:var(--ink);}
+
+/* ═══════════════════════════════ HERO ═══════════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 0 4rem; overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(236,208,111,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236,208,111,.05) 1px, transparent 1px);
+  background-size:54px 54px;
+  mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+}
+.hero-scan{
+  position:absolute;left:0;right:0;height:130px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg, transparent, rgba(236,208,111,.08), transparent);
+  animation:scan 7s linear infinite;
+}
+@keyframes scan{0%{top:-130px}100%{top:100%}}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(60px);z-index:0;pointer-events:none;}
+.hero-blob.a{width:420px;height:420px;background:rgba(236,208,111,.14);top:-6%;right:6%;}
+.hero-blob.b{width:340px;height:340px;background:rgba(230,194,78,.10);bottom:2%;left:4%;}
+#hero .container{position:relative;z-index:2;}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;will-change:transform;
+  background:url('assets/hero-portrait.jpg') center 24%/cover no-repeat;
+}
+.hero-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(130% 100% at 50% 34%, rgba(12,12,11,.30), rgba(12,12,11,.80) 100%),
+    linear-gradient(180deg, rgba(12,12,11,.62) 0%, rgba(12,12,11,.34) 42%, rgba(12,12,11,.92) 100%);
+}
+
+.hero-eyebrow{
+  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-soft); display:flex; align-items:center; justify-content:center; gap:.6rem; margin-bottom:1.6rem;
+}
+.hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--glow);animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.hero-name{
+  font-family:var(--font-display);font-weight:800;line-height:.9;letter-spacing:-.045em;
+  font-size:clamp(3.2rem,10vw,9.5rem); text-align:center; position:relative; z-index:3;
+  text-shadow:0 1px 0 rgba(0,0,0,.5), 0 -1px 0 rgba(255,255,255,.16), 0 8px 40px rgba(0,0,0,.62);
+}
+.hero-name .line{display:block;overflow:hidden;}
+.hero-name .accent, .hero-name .accent .char{color:transparent;-webkit-text-stroke:1.3px var(--aqua);}
+.hero-name .char{display:inline-block;}
+
+.hero-role-row{
+  display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-top:2.4rem;flex-wrap:wrap;
+}
+.hero-role-line{
+  font-family:var(--font-mono);font-size:clamp(.78rem,1.4vw,.95rem);color:var(--ink);
+  letter-spacing:.03em;max-width:660px;line-height:1.7;text-align:center;margin:0 auto;
+  text-shadow:0 1px 14px rgba(0,0,0,.75);
+}
+.hero-role-line b{color:var(--cyan);font-weight:600;}
+
+.hero-bottom{
+  display:flex;flex-direction:column;align-items:center;gap:1.6rem;text-align:center;
+  margin-top:3.5rem;padding-top:2.2rem;border-top:1px solid var(--line);
+}
+.hero-desc{max-width:540px;margin:0 auto;color:var(--ink);line-height:1.75;font-size:.98rem;text-shadow:0 1px 14px rgba(0,0,0,.7);}
+.hero-desc strong{color:#fff;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+.btn-fill{
+  display:inline-flex;align-items:center;gap:.5rem;background:var(--cyan);color:var(--bg);
+  padding:.95rem 2rem;font-family:var(--font-display);font-weight:700;font-size:.92rem;
+  text-decoration:none;transition:box-shadow .25s,background .25s;border:1px solid var(--cyan);
+}
+.btn-fill:hover{background:var(--aqua);border-color:var(--aqua);box-shadow:0 0 34px var(--glow);}
+.btn-line{
+  display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line-strong);
+  padding:.95rem 2rem;font-family:var(--font-display);font-weight:700;font-size:.92rem;
+  text-decoration:none;transition:all .25s;color:var(--ink);
+}
+.btn-line:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 24px rgba(236,208,111,.15);}
+
+.scroll-cue{
+  position:absolute;bottom:2.2rem;right:3.5rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;z-index:2;
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-mute);
+}
+.scroll-cue .stick{width:1px;height:34px;background:rgba(255,255,255,.15);position:relative;overflow:hidden;}
+.scroll-cue .stick::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--cyan);animation:cue 1.8s ease infinite;}
+@keyframes cue{0%{top:-100%}60%,100%{top:100%}}
+
+/* ═══════════════════════════════ STATS BAND ═══════════════════════════════ */
+#stats{padding:3.5rem 0;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.stat-cell{background:rgba(255,255,255,.02);padding:2.2rem 1.5rem;text-align:center;transition:background .25s;}
+.stat-cell:hover{background:rgba(236,208,111,.06);}
+.stat-num{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,4vw,3.2rem);color:var(--cyan);letter-spacing:-.03em;text-shadow:0 0 24px var(--glow);line-height:1;}
+.stat-lbl{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:.7rem;}
+
+/* ═══════════════════════════════ ABOUT ═══════════════════════════════ */
+#about .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:5rem;}
+.about-lead{font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.85rem);line-height:1.5;letter-spacing:-.01em;margin-bottom:1.6rem;}
+.about-body p{color:var(--ink-soft);line-height:1.85;font-size:1rem;margin-bottom:1.1rem;}
+.about-body strong{color:var(--ink);}
+.fact-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+.fact-row{display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line);transition:padding-left .25s;}
+.fact-row:hover{padding-left:.5rem;}
+.fact-k{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);}
+.fact-v{font-family:var(--font-display);font-weight:600;font-size:.92rem;text-align:right;}
+
+/* ═══════════════════════════════ PROJECTS ═══════════════════════════════ */
+.proj-scroller{position:relative;}
+.projects-track{
+  display:flex;gap:1px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;
+  background:var(--line);border:1px solid var(--line);perspective:1200px;
+}
+.projects-track::-webkit-scrollbar{height:6px;}
+.projects-track::-webkit-scrollbar-track{background:rgba(255,255,255,.04);}
+.projects-track::-webkit-scrollbar-thumb{background:rgba(236,208,111,.4);border-radius:0;}
+.work-nav{display:flex;gap:.55rem;}
+.work-arrow{width:2.7rem;height:2.7rem;border:1px solid var(--line-strong);color:var(--ink);background:rgba(255,255,255,.02);display:grid;place-items:center;font-size:1.05rem;transition:all .2s;}
+.work-arrow:hover:not(:disabled){background:var(--cyan);color:var(--bg);border-color:var(--cyan);box-shadow:0 0 20px var(--glow);}
+.work-arrow:disabled{opacity:.28;cursor:not-allowed;}
+.work-hint{font-family:var(--font-mono);font-size:.64rem;color:var(--ink-mute);letter-spacing:.12em;text-transform:uppercase;margin-top:1.2rem;}
+.work-hint a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px;}
+.proj-card{
+  flex:0 0 340px;scroll-snap-align:start;
+  background:rgba(255,255,255,.022);padding:2.1rem 1.9rem;text-align:left;display:flex;flex-direction:column;gap:1rem;
+  min-height:300px;transition:background .3s,border-color .3s,box-shadow .3s;position:relative;
+  transform-style:preserve-3d;will-change:transform;color:var(--ink);
+}
+.proj-card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(236,208,111,.14), transparent 60%);
+}
+.proj-card:hover{background:rgba(255,255,255,.05);box-shadow:0 30px 70px rgba(0,0,0,.55), 0 0 34px rgba(236,208,111,.12);}
+.proj-card:hover::before{opacity:1;}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.proj-num{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--cyan);}
+.proj-arrow{font-size:1.1rem;transition:transform .25s,color .25s;color:var(--ink-mute);}
+.proj-card:hover .proj-arrow{transform:translate(4px,-4px);color:var(--cyan);}
+.proj-title{font-family:var(--font-display);font-weight:700;font-size:1.15rem;line-height:1.3;letter-spacing:-.01em;}
+.proj-blurb{font-size:.9rem;line-height:1.7;color:var(--ink-soft);flex:1;}
+.proj-foot{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between;margin-top:auto;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.proj-tag{font-family:var(--font-mono);font-size:.67rem;letter-spacing:.03em;border:1px solid var(--line-strong);color:var(--ink-soft);padding:.24rem .58rem;}
+.proj-date{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-mute);white-space:nowrap;}
+
+.projects-more{text-align:center;margin-top:3rem;}
+.projects-more p{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-mute);letter-spacing:.04em;}
+.projects-more a{color:var(--cyan);text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:3px;}
+
+/* ─── overlay ─── */
+#overlay{
+  position:fixed;inset:0;z-index:2000;background:rgba(12,12,11,.9);backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;transition:opacity .4s ease, visibility .4s;overflow-y:auto;
+}
+#overlay.open{opacity:1;visibility:visible;}
+.overlay-panel{max-width:880px;margin:0 auto;min-height:100%;background:var(--bg-2);border-left:1px solid var(--line);border-right:1px solid var(--line);
+  transform:translateY(40px) scale(.98);transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+#overlay.open .overlay-panel{transform:translateY(0) scale(1);}
+.overlay-inner{padding:7rem 3.5rem 6rem;}
+.overlay-close{
+  position:fixed;top:1.5rem;right:2rem;z-index:2001;width:3rem;height:3rem;
+  border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;background:var(--bg-2);transition:all .25s;color:var(--ink);
+}
+.overlay-close:hover{background:var(--cyan);color:var(--bg);transform:rotate(90deg);}
+.overlay-meta{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--cyan);text-transform:uppercase;margin-bottom:1.2rem;}
+.overlay-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.03em;line-height:1.08;margin-bottom:1.5rem;}
+.overlay-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.2rem;}
+.overlay-links{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;}
+.overlay-links a{
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;text-decoration:none;color:var(--cyan);
+  border-bottom:1px solid var(--cyan);padding-bottom:2px;
+}
+.overlay-body{border-top:1px solid var(--line);padding-top:2.2rem;}
+.overlay-body h4{font-family:var(--font-display);font-weight:700;font-size:1.02rem;margin:1.8rem 0 .8rem;color:var(--ink);}
+.overlay-body p{color:var(--ink-soft);line-height:1.85;margin-bottom:1rem;font-size:.98rem;}
+.overlay-body strong{color:var(--ink);}
+.overlay-body ul,.overlay-body ol{margin:0 0 1.2rem 1.3rem;}
+.overlay-body li{color:var(--ink-soft);line-height:1.75;margin-bottom:.4rem;font-size:.95rem;}
+.overlay-body ul{list-style:disc;}
+.overlay-body ol{list-style:decimal;}
+.overlay-body li::marker{color:var(--cyan);}
+
+/* ═══════════════════════════════ EXPERIENCE ═══════════════════════════════ */
+.timeline{position:relative;padding-left:2rem;}
+.tl-line{position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(var(--cyan),var(--teal));transform:scaleY(0);transform-origin:top;box-shadow:0 0 14px var(--glow);}
+.tl-row{
+  display:grid;grid-template-columns:220px 1fr;gap:2.5rem;padding:2.1rem 0;
+  border-bottom:1px solid var(--line);position:relative;
+}
+.tl-row::before{
+  content:'';position:absolute;left:-2rem;top:2.5rem;width:11px;height:11px;border-radius:50%;
+  background:var(--bg-2);border:2px solid var(--cyan);transform:translateX(-4.5px);
+  box-shadow:0 0 0 4px rgba(236,208,111,.10),0 0 12px var(--glow);
+}
+.tl-date{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-mute);letter-spacing:.04em;padding-top:.3rem;}
+.tl-role{font-family:var(--font-display);font-weight:700;font-size:1.15rem;margin-bottom:.3rem;letter-spacing:-.01em;}
+.tl-org{font-size:.85rem;color:var(--ink-soft);margin-bottom:.7rem;}
+.tl-org b{color:var(--cyan);font-weight:600;}
+.tl-desc{font-size:.9rem;color:var(--ink-soft);line-height:1.75;max-width:640px;}
+
+/* ═══════════════════════════════ SKILLS ═══════════════════════════════ */
+.top-skills{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:3.5rem;}
+.top-skill{
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;
+  background:rgba(236,208,111,.10);border:1px solid rgba(236,208,111,.3);color:var(--aqua);
+  padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;
+}
+.top-skill span{color:var(--cyan);}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2.5rem;}
+.skill-cat h4{font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:1.1rem;color:var(--ink);}
+.skill-chips{display:flex;flex-wrap:wrap;gap:.45rem;}
+.skill-chip{
+  font-family:var(--font-mono);font-size:.68rem;border:1px solid var(--line-strong);color:var(--ink-soft);
+  padding:.32rem .75rem;transition:all .2s;cursor:default;
+}
+.skill-chip:hover{background:rgba(236,208,111,.12);border-color:var(--cyan);color:var(--aqua);box-shadow:0 0 16px rgba(236,208,111,.15);}
+.lang-row{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--line);}
+.lang-row h4{font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:1rem;color:var(--ink);}
+
+/* ═══════════════════════════════ EDUCATION / CERTS ═══════════════════════════════ */
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:4.5rem;}
+.edu-card{background:var(--glass);border:1px solid var(--line);padding:2rem;transition:border-color .25s,box-shadow .25s,transform .25s;backdrop-filter:blur(6px);}
+.edu-card:hover{border-color:var(--cyan);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 26px rgba(236,208,111,.1);transform:translateY(-5px);}
+.edu-degree{font-family:var(--font-display);font-weight:700;font-size:1.02rem;margin-bottom:.4rem;line-height:1.3;}
+.edu-school{font-size:.85rem;color:var(--aqua);margin-bottom:.3rem;}
+.edu-period{font-family:var(--font-mono);font-size:.65rem;color:var(--ink-mute);margin-bottom:.9rem;}
+.edu-grade{font-family:var(--font-mono);font-size:.72rem;color:var(--teal);margin-bottom:.6rem;}
+.edu-note{font-size:.8rem;color:var(--ink-soft);line-height:1.6;}
+
+.cert-list{border-top:1px solid var(--line);}
+.cert-row{
+  display:grid;grid-template-columns:1fr auto auto;gap:1.5rem;align-items:baseline;
+  padding:1.1rem 0;border-bottom:1px solid var(--line);transition:padding-left .25s,background .25s;
+}
+.cert-row:hover{padding-left:.5rem;}
+.cert-name{font-family:var(--font-display);font-weight:600;font-size:1rem;}
+.cert-issuer{font-family:var(--font-mono);font-size:.74rem;color:var(--ink-soft);}
+.cert-date{font-family:var(--font-mono);font-size:.7rem;color:var(--cyan);white-space:nowrap;}
+
+/* ═══════════════════════════════ VOLUNTEERING ═══════════════════════════════ */
+.vol-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.vol-card{background:var(--glass);border:1px solid var(--line);padding:2.2rem;backdrop-filter:blur(6px);transition:border-color .25s,box-shadow .25s;}
+.vol-card:hover{border-color:var(--cyan);box-shadow:0 0 26px rgba(236,208,111,.1);}
+.vol-role{font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:.3rem;}
+.vol-org{font-size:.85rem;color:var(--aqua);margin-bottom:.3rem;}
+.vol-date{font-family:var(--font-mono);font-size:.65rem;color:var(--ink-mute);margin-bottom:1rem;}
+.vol-desc{font-size:.88rem;color:var(--ink-soft);line-height:1.75;}
+
+/* ═══════════════════════════════ PUBLICATIONS ═══════════════════════════════ */
+.pub-list{border-top:1px solid var(--line);}
+.pub-row{padding:1.6rem 0;border-bottom:1px solid var(--line);display:flex;gap:2rem;justify-content:space-between;flex-wrap:wrap;transition:padding-left .25s;}
+.pub-row:hover{padding-left:.5rem;}
+.pub-title{font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:.4rem;max-width:560px;}
+.pub-desc{font-size:.85rem;color:var(--ink-soft);line-height:1.65;max-width:560px;}
+.pub-date{font-family:var(--font-mono);font-size:.68rem;color:var(--cyan);white-space:nowrap;}
+
+/* ═══════════════════════════════ TESTIMONIAL ═══════════════════════════════ */
+#testimonial{background:rgba(236,208,111,.03);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.quote-mark{font-family:var(--font-display);font-size:4rem;color:var(--cyan);line-height:1;margin-bottom:1rem;text-shadow:0 0 30px var(--glow);}
+.quote-text{font-family:var(--font-display);font-weight:500;font-size:clamp(1.3rem,2.8vw,2.1rem);line-height:1.5;letter-spacing:-.01em;max-width:900px;margin-bottom:2.2rem;}
+.quote-attr{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-mute);letter-spacing:.03em;}
+.quote-attr b{color:var(--cyan);font-weight:600;}
+
+/* ═══════════════════════════════ CONTACT ═══════════════════════════════ */
+#contact{position:relative;overflow:hidden;isolation:isolate;}
+#contact::before{
+  content:'';position:absolute;inset:0;z-index:-2;
+  background:url('assets/pines-sitting.jpg') center 40%/cover no-repeat;filter:saturate(.8);
+}
+#contact::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(105deg, rgba(12,12,11,.94) 0%, rgba(12,12,11,.78) 42%, rgba(12,12,11,.5) 70%, rgba(60,50,25,.35) 100%);
+}
+.cp-cap{
+  position:absolute;right:1.6rem;bottom:1.4rem;z-index:2;
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(232,238,245,.7);text-shadow:0 1px 6px rgba(0,0,0,.7);
+}
+.contact-wrap{display:grid;grid-template-columns:1fr;max-width:600px;gap:3rem;align-items:start;}
+.contact-tagline{font-family:var(--font-display);font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:700;line-height:1.25;letter-spacing:-.02em;margin-bottom:1.4rem;}
+.contact-tagline em{color:var(--cyan);font-style:normal;text-shadow:0 0 30px var(--glow);}
+.contact-p{color:var(--ink-soft);line-height:1.8;font-size:.98rem;margin-bottom:2.2rem;max-width:460px;}
+.contact-links{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+.c-link{
+  display:flex;align-items:center;justify-content:space-between;text-decoration:none;
+  padding:1.1rem 0;border-bottom:1px solid var(--line);font-size:.95rem;transition:padding-left .25s,color .25s;
+}
+.c-link:hover{padding-left:.6rem;color:var(--cyan);}
+.c-link .c-arrow{font-family:var(--font-mono);font-size:.85rem;}
+
+.contact-form{display:flex;flex-direction:column;gap:1.1rem;}
+.f-group{display:flex;flex-direction:column;gap:.5rem;}
+.f-label{font-family:var(--font-mono);font-size:.65rem;color:var(--ink-mute);letter-spacing:.12em;text-transform:uppercase;}
+.f-input,.f-textarea{
+  background:rgba(255,255,255,.03);border:none;border-bottom:1px solid var(--line-strong);
+  color:var(--ink);padding:.7rem .8rem;font-family:var(--font-body);font-size:1rem;
+  outline:none;transition:border-color .2s,background .2s;width:100%;
+}
+.f-input:focus,.f-textarea:focus{border-color:var(--cyan);background:rgba(236,208,111,.05);}
+.f-input::placeholder,.f-textarea::placeholder{color:var(--ink-mute);}
+.f-textarea{resize:vertical;min-height:100px;}
+.btn-send{
+  align-self:flex-start;margin-top:.5rem;background:var(--cyan);color:var(--bg);
+  padding:.95rem 2.2rem;font-family:var(--font-display);font-weight:700;font-size:.92rem;
+  letter-spacing:.01em;transition:all .25s;
+}
+.btn-send:hover{background:var(--aqua);box-shadow:0 0 30px var(--glow);}
+#form-msg{font-family:var(--font-mono);font-size:.72rem;color:var(--teal);display:none;}
+
+/* ═══════════════════════════════ FOOTER ═══════════════════════════════ */
+footer{
+  padding:2.2rem 3.5rem;display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--line);flex-wrap:wrap;gap:1rem;position:relative;z-index:1;
+}
+.foot-copy{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft);}
+.foot-links{display:flex;gap:1.8rem;}
+.foot-link{font-family:var(--font-mono);font-size:.72rem;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+.foot-link:hover{color:var(--cyan);}
+
+/* ═══════════════════════════════ PARALLAX BAND ═══════════════════════════════ */
+.parallax-band{position:relative;height:72vh;min-height:440px;overflow:hidden;display:flex;align-items:center;justify-content:center;z-index:1;}
+.parallax-band .pb-img{
+  position:absolute;left:0;right:0;top:-16%;height:132%;
+  background:url('assets/pines-canopy.jpg') center 30%/cover no-repeat;will-change:transform;filter:saturate(.7) brightness(.8);
+}
+.parallax-band::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(12,12,11,.55),rgba(60,50,25,.4));z-index:1;}
+.pb-text{position:relative;z-index:2;text-align:center;color:var(--ink);max-width:820px;padding:0 2rem;}
+.pb-text h3{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4.4vw,3.2rem);letter-spacing:-.025em;line-height:1.08;text-shadow:0 2px 30px rgba(0,0,0,.6);}
+.pb-text p{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-top:1.1rem;}
+
+/* ═══════════════════════════════ HERO PORTRAIT ═══════════════════════════════ */
+.hero-portrait{
+  margin:clamp(-6.5rem,-6vw,-3rem) auto 0; width:min(400px,82vw); aspect-ratio:4/5;
+  position:relative; z-index:2; border:1px solid var(--line-strong); overflow:hidden;
+  background:var(--bg-2); box-shadow:0 30px 90px rgba(0,0,0,.55), 0 0 60px rgba(236,208,111,.14);
+}
+.hero-portrait::before{
+  content:'';position:absolute;inset:-2px;z-index:-1;
+  background:linear-gradient(135deg,var(--cyan),transparent 40%,transparent 60%,var(--teal));opacity:.5;filter:blur(14px);
+}
+.hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 24%;display:block;transition:transform .6s ease;}
+.hero-portrait:hover img{transform:scale(1.05);}
+.hero-portrait::after{content:''; position:absolute; left:0; bottom:0; width:42%; height:3px; background:var(--cyan);box-shadow:0 0 12px var(--glow);}
+.hero-portrait .hp-cap{
+  position:absolute; right:.7rem; bottom:.7rem; z-index:2;
+  font-family:var(--font-mono); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink); background:rgba(12,12,11,.6); padding:.28rem .6rem; backdrop-filter:blur(4px);
+}
+
+/* ═══════════════════════════════ REVEALS ═══════════════════════════════ */
+.reveal{opacity:0;}
+
+/* ═══════════════════════════════ MOBILE ═══════════════════════════════ */
+@media(max-width:1100px){
+  .skills-grid{grid-template-columns:repeat(2,1fr);}
+  .edu-grid{grid-template-columns:1fr 1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:900px){
+  .container{padding:0 1.75rem;}
+  #navbar{padding:1.1rem 1.75rem;}
+  .nav-links,.nav-cta{display:none;}
+  .menu-btn{display:flex;}
+  #about .grid{grid-template-columns:1fr;gap:2.5rem;}
+  .tl-row{grid-template-columns:1fr;gap:.6rem;}
+  .vol-grid{grid-template-columns:1fr;}
+  .overlay-inner{padding:6rem 1.75rem 4rem;}
+  #contact::after{background:linear-gradient(rgba(12,12,11,.9),rgba(12,12,11,.78));}
+  #contact::before{background-position:center 30%;}
+  .cp-cap{left:1.75rem;right:auto;}
+}
+@media(max-width:640px){
+  section{padding:5rem 0;}
+  .proj-card{flex-basis:80vw;}
+  .skills-grid{grid-template-columns:1fr;}
+  .edu-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .cert-row{grid-template-columns:1fr;gap:.3rem;}
+  .cert-date{order:3;}
+  .pub-row{flex-direction:column;gap:.3rem;}
+  footer{flex-direction:column;text-align:center;}
+  .scroll-cue{right:1.75rem;}
+  .hero-portrait{width:min(300px,76vw);margin-top:-1.5rem;}
+  .parallax-band{height:56vh;min-height:360px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-scan,.hero-eyebrow .dot,.scroll-cue .stick::after{animation:none;}
+}
+</style>
+</head>
+<body class="loading">
+
+<!-- ══ LOADER ══ -->
+<div id="loader">
+  <div class="l-inner">
+    <div class="l-logo">JA<em>.</em></div>
+    <div class="l-bar"><div class="l-fill" id="lFill"></div></div>
+    <div class="l-pct" id="lPct">0%</div>
+  </div>
+</div>
+
+<!-- ══ BACKGROUND LAYERS ══ -->
+<canvas id="bg-canvas"></canvas>
+<div class="grain"></div>
+<div class="scrim"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ══ PROGRESS + CURSOR ══ -->
+<div id="progress"></div>
+<div id="cursor"><span class="cursor-label">OPEN</span></div>
+<div id="cursor-dot"></div>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">JA<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta" data-magnetic>Get In Touch</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-scan"></div>
+  <div class="container">
+    <div class="hero-eyebrow"><span class="dot"></span>Kandy District, Sri Lanka — Open to opportunities</div>
+    <h1 class="hero-name">
+      <span class="line">Muhammad</span>
+      <span class="line accent">Javid Akthar</span>
+    </h1>
+    <div class="hero-role-row">
+      <p class="hero-role-line"><b>Mechanical Engineer</b> — Automation • Robotics • Machine Vision</p>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        I build autonomous robots and industrial automation systems that bridge physical hardware with intelligent, vision-driven software.
+      </p>
+      <div class="hero-btns">
+        <a href="#work" class="btn-fill" data-magnetic>View Projects →</a>
+        <a href="#contact" class="btn-line" data-magnetic>Contact Me</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="stick"></span></div>
+</section>
+
+<!-- ══ STATS ══ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat-cell"><div class="stat-num" data-count="14" data-suffix="">0</div><div class="stat-lbl">Projects Built</div></div>
+      <div class="stat-cell"><div class="stat-num" data-count="4" data-suffix="+">0</div><div class="stat-lbl">Years Engineering</div></div>
+      <div class="stat-cell"><div class="stat-num" data-count="3" data-suffix="">0</div><div class="stat-lbl">Industry Internships</div></div>
+      <div class="stat-cell"><div class="stat-num" data-count="8" data-suffix="+">0</div><div class="stat-lbl">Certifications</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow"><span class="sec-num">01 / About</span></div>
+      <h2 class="sec-title" data-split>Who I <em>am</em></h2>
+    </div>
+    <div class="grid reveal">
+      <div class="about-body">
+        <p class="about-lead">Mechanical and Manufacturing Engineering student at the University of Ruhuna, specializing in Automobile Engineering and Mechatronics.</p>
+        <p>My academic journey is anchored in acquiring practical knowledge and skills, complemented by hands-on experience in <strong>mechanical work, operations management, and data science applications</strong>. I currently collaborate on innovative engineering projects while pursuing my degree.</p>
+        <p>With a strong foundation in algorithms and a commitment to sustainable solutions, I aim to leverage my expertise to create impactful advancements in technology and engineering.</p>
+      </div>
+      <div class="fact-list">
+        <div class="fact-row"><span class="fact-k">Degree</span><span class="fact-v">BSc (Hons) Mechanical &amp; Manufacturing Engineering</span></div>
+        <div class="fact-row"><span class="fact-k">University</span><span class="fact-v">University of Ruhuna, 2021–2025</span></div>
+        <div class="fact-row"><span class="fact-k">Specialization</span><span class="fact-v">Automobile Engineering &amp; Mechatronics</span></div>
+        <div class="fact-row"><span class="fact-k">Affiliations</span><span class="fact-v">IMechE · IESL Student Member</span></div>
+        <div class="fact-row"><span class="fact-k">Languages</span><span class="fact-v">Sinhala · Tamil · English</span></div>
+        <div class="fact-row"><span class="fact-k">Location</span><span class="fact-v">Kandy District, Sri Lanka</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WORK ══ -->
+<section id="work" class="section-alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow"><span class="sec-num">02 / Work</span></div>
+      <h2 class="sec-title" data-split>Selected <em>Projects</em></h2>
+      <div class="work-nav">
+        <button class="work-arrow" id="workPrev" aria-label="Previous projects">←</button>
+        <button class="work-arrow" id="workNext" aria-label="Next projects">→</button>
+      </div>
+    </div>
+    <div class="proj-scroller">
+      <div class="projects-track" id="projectsGrid" data-lenis-prevent></div>
+    </div>
+    <div class="work-hint reveal">Scroll, swipe or use the arrows to browse — more projects coming soon. Full profile on <a href="https://www.linkedin.com/in/javidakthar/" target="_blank" rel="noopener">LinkedIn →</a></div>
+  </div>
+</section>
+
+<!-- ══ PARALLAX BAND ══ -->
+<div class="parallax-band" id="parallaxBand">
+  <div class="pb-img" id="pbImg"></div>
+  <div class="pb-text reveal">
+    <h3>Where curiosity grows — from forest trails to engineering benches.</h3>
+    <p>Kandy · Sri Lanka</p>
+  </div>
+</div>
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow"><span class="sec-num">03 / Experience</span></div>
+      <h2 class="sec-title" data-split>Where I've <em>worked</em></h2>
+    </div>
+    <div class="timeline reveal">
+      <span class="tl-line" id="tlLine"></span>
+
+      <div class="tl-row">
+        <div class="tl-date">AUG 2025 — OCT 2025<br>3 MOS · MAWANELLA</div>
+        <div>
+          <div class="tl-role">Mechanical Engineering Intern</div>
+          <div class="tl-org">Jayasiri Group of Companies — <b>JAE &amp; Auto Body Shop</b></div>
+          <p class="tl-desc">12-week internship across Jayasiri Auto Engineering (10 weeks) and Jayasiri Auto Body Shop (2 weeks) — engine overhauling &amp; re-boring, vehicle body repair &amp; painting, tyre/lubricant &amp; spare-parts handling, and exposure to workshop operations management.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-date">FEB 2022 — PRESENT<br>4+ YRS · GALLE</div>
+        <div>
+          <div class="tl-role">Engineering Undergraduate</div>
+          <div class="tl-org">Faculty of Engineering, <b>University of Ruhuna</b></div>
+          <p class="tl-desc">Specializing in Automobile Engineering and Mechatronics within the Dept. of Mechanical &amp; Manufacturing Engineering.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-date">MAY 2023 — PRESENT<br>3+ YRS · GALLE</div>
+        <div>
+          <div class="tl-role">Structural Team Member</div>
+          <div class="tl-org"><b>Ruhuna Racing</b></div>
+          <p class="tl-desc">Contributing to structural design &amp; development of racing vehicles, applying mechanical engineering principles to competitive motorsport within a multidisciplinary team.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-date">MAY 2021 — PRESENT<br>5+ YRS · KEGALLE</div>
+        <div>
+          <div class="tl-role">Member</div>
+          <div class="tl-org"><b>KeMESS</b> — Kegalle Medicine &amp; Engineering Students' Society</div>
+          <p class="tl-desc">Contributed to society initiatives including the donation of equipment to the Kegalle Ayurvedic Hospital.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-date">OCT 2022 — MAR 2025<br>2.5 YRS · MATARA</div>
+        <div>
+          <div class="tl-role">Director of Public Relations &amp; Editor</div>
+          <div class="tl-org"><b>Muslim Majlis</b>, University of Ruhuna</div>
+          <p class="tl-desc">Elected Director of Public Relations (Oct 2023 – Mar 2025) after serving as Editor (Oct 2022 – Feb 2024), handling content editing and the editorial process for the Majlis.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-date">JUN 2024 — SEP 2024<br>4 MOS · RAMBUKKANA</div>
+        <div>
+          <div class="tl-role">Mechanical Engineering Intern</div>
+          <div class="tl-org"><b>Brandix Essentials</b> (Pvt) Ltd</div>
+          <p class="tl-desc">12-week internship spanning system optimization, preventive maintenance, chiller-system &amp; battery-management projects, lean management, quality control, and supply-chain logistics — with a focus on sustainability and ethical practice.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-date">MAY 2024 — JUN 2024<br>2 MOS · COLOMBO</div>
+        <div>
+          <div class="tl-role">Mechanical Engineering Intern</div>
+          <div class="tl-org"><b>LTL Holdings</b> (Pvt) Ltd — Sobhadhanavi / Lakdhanavi Power Plant</div>
+          <p class="tl-desc">Internship at a combined-cycle LNG power plant (220 MW gas + 130 MW steam = 350 MW total) — gained exposure to thermo-gas principles and combined-cycle operations relevant to sustainable energy production.</p>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-date">AUG 2022 — APR 2023<br>9 MOS · GALLE</div>
+        <div>
+          <div class="tl-role">IGT Member</div>
+          <div class="tl-org"><b>AIESEC</b> in Sri Lanka</div>
+          <p class="tl-desc">Part of the Incoming Global Talent team, gaining cross-cultural coordination experience.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ══ -->
+<section id="skills" class="section-alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow"><span class="sec-num">04 / Skills</span></div>
+      <h2 class="sec-title" data-split>Tools &amp; <em>expertise</em></h2>
+    </div>
+
+    <div class="top-skills reveal">
+      <div class="top-skill">Communication <span>·6</span></div>
+      <div class="top-skill">Leadership <span>·6</span></div>
+      <div class="top-skill">Project Management <span>·5</span></div>
+      <div class="top-skill">Problem Solving <span>·4</span></div>
+    </div>
+
+    <div class="skills-grid reveal">
+      <div class="skill-cat">
+        <h4>Engineering &amp; Design</h4>
+        <div class="skill-chips">
+          <span class="skill-chip">Mechanical Engineering</span>
+          <span class="skill-chip">Automotive Engineering</span>
+          <span class="skill-chip">Mechanics</span>
+          <span class="skill-chip">SOLIDWORKS</span>
+          <span class="skill-chip">SOLIDWORKS Visualize</span>
+          <span class="skill-chip">CAD</span>
+          <span class="skill-chip">AutoCAD</span>
+          <span class="skill-chip">3D Printing</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Automation, Control &amp; Electronics</h4>
+        <div class="skill-chips">
+          <span class="skill-chip">Industrial Automation</span>
+          <span class="skill-chip">PLC Programming</span>
+          <span class="skill-chip">Automation</span>
+          <span class="skill-chip">Embedded Systems</span>
+          <span class="skill-chip">Electronics</span>
+          <span class="skill-chip">VFD</span>
+          <span class="skill-chip">MATLAB</span>
+          <span class="skill-chip">Simulink</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Data, Software &amp; Programming</h4>
+        <div class="skill-chips">
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">Algorithms</span>
+          <span class="skill-chip">Machine Learning</span>
+          <span class="skill-chip">Image Processing</span>
+          <span class="skill-chip">Data Science</span>
+          <span class="skill-chip">Data Analysis</span>
+          <span class="skill-chip">Excel</span>
+          <span class="skill-chip">Power BI</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Operations &amp; Industrial Engineering</h4>
+        <div class="skill-chips">
+          <span class="skill-chip">Operations Management</span>
+          <span class="skill-chip">Process Planning</span>
+          <span class="skill-chip">Production Planning &amp; Control</span>
+          <span class="skill-chip">Facility Management</span>
+          <span class="skill-chip">Sustainability</span>
+          <span class="skill-chip">Risk Assessment</span>
+          <span class="skill-chip">Feasibility Studies</span>
+          <span class="skill-chip">Root Cause Problem Solving</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <h4>Leadership &amp; Communication</h4>
+        <div class="skill-chips">
+          <span class="skill-chip">Leadership</span>
+          <span class="skill-chip">Team Leadership</span>
+          <span class="skill-chip">Organizational Leadership</span>
+          <span class="skill-chip">Project Management</span>
+          <span class="skill-chip">Public Speaking</span>
+          <span class="skill-chip">Presentations</span>
+          <span class="skill-chip">Content Editing</span>
+          <span class="skill-chip">Teaching</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lang-row reveal">
+      <h4>Languages</h4>
+      <div class="skill-chips">
+        <span class="skill-chip">Sinhala</span>
+        <span class="skill-chip">Tamil — Native</span>
+        <span class="skill-chip">English — Professional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EDUCATION & CERTS ══ -->
+<section id="education">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow"><span class="sec-num">05 / Education</span></div>
+      <h2 class="sec-title" data-split>Academic <em>background</em></h2>
+    </div>
+
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-degree">BSc (Hons) Mechanical &amp; Manufacturing Engineering</div>
+        <div class="edu-school">University of Ruhuna</div>
+        <div class="edu-period">2021 – 2025 · Galle, Sri Lanka</div>
+        <div class="edu-grade">Year 1 SGPA: 3.10 / 4.00</div>
+        <div class="edu-note">Activities: Soccer team (active member) · Ruhuna Racing team member.</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">GCE Advanced Level</div>
+        <div class="edu-school">Zahira College Mawanella</div>
+        <div class="edu-period">Aug 2018 – Oct 2020</div>
+        <div class="edu-grade">Result: 2A, B</div>
+        <div class="edu-note">Combined Mathematics A · Chemistry A · Physics B · General English A</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">GCE Ordinary Level</div>
+        <div class="edu-school">Baduriya Central College, Mawanella</div>
+        <div class="edu-period">Mar 2009 – Dec 2017</div>
+        <div class="edu-grade">Result: 8A, B</div>
+        <div class="edu-note">Activities: Debate club · Social day · Language day speech competition · Soccer team.</div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-bottom:1.5rem;">
+      <div class="sec-eyebrow"><span class="sec-num">05.1 / Certifications</span></div>
+      <h3 class="sec-title" style="font-size:1.6rem;">Licenses &amp; <em>certifications</em></h3>
+    </div>
+    <div class="cert-list reveal">
+      <div class="cert-row"><span class="cert-name">Student Affiliate — Institution of Mechanical Engineers (IMechE)</span><span class="cert-issuer">ID 80739049</span><span class="cert-date">Jun 2024 – Jun 2027</span></div>
+      <div class="cert-row"><span class="cert-name">Student Member — Institution of Engineers, Sri Lanka (IESL)</span><span class="cert-issuer">ID S-30989</span><span class="cert-date">May 2024 – May 2026</span></div>
+      <div class="cert-row"><span class="cert-name">Introduction to PLC and Industrial Automation</span><span class="cert-issuer">LinkedIn Learning</span><span class="cert-date">Jan 2026</span></div>
+      <div class="cert-row"><span class="cert-name">Learning Industrial Automation</span><span class="cert-issuer">LinkedIn Learning</span><span class="cert-date">Jan 2026</span></div>
+      <div class="cert-row"><span class="cert-name">Google AI Essentials Specialization (5 courses)</span><span class="cert-issuer">Google</span><span class="cert-date">Oct 2025</span></div>
+      <div class="cert-row"><span class="cert-name">Stay Ahead of the AI Curve</span><span class="cert-issuer">Google</span><span class="cert-date">Oct 2025</span></div>
+      <div class="cert-row"><span class="cert-name">Data Science</span><span class="cert-issuer">Private Sector</span><span class="cert-date">Jan 2024</span></div>
+      <div class="cert-row"><span class="cert-name">Sustainable Building Competition</span><span class="cert-issuer">Dept. of Civil &amp; Environmental Engineering, UoR</span><span class="cert-date">Jan 2023</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VOLUNTEERING ══ -->
+<section id="volunteering" class="section-alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow"><span class="sec-num">06 / Volunteering</span></div>
+      <h2 class="sec-title" data-split>Giving <em>back</em></h2>
+    </div>
+    <div class="vol-grid reveal">
+      <div class="vol-card">
+        <div class="vol-role">Teacher &amp; Co-Founder</div>
+        <div class="vol-org">මෙහෙවර — Mehewara</div>
+        <div class="vol-date">Jan 2024 — Present · 2+ yrs</div>
+        <p class="vol-desc">Co-founded a grassroots initiative bridging the educational gap for O/L and A/L students in rural and underserved areas of Sri Lanka. A dedicated team of engineering undergraduates conducts free classes and workshops, instilling curiosity, perseverance and community engagement.</p>
+      </div>
+      <div class="vol-card">
+        <div class="vol-role">Demonstrator</div>
+        <div class="vol-org">University of Ruhuna — TECHNO Exhibition</div>
+        <div class="vol-date">Oct 2023 · 1 mo</div>
+        <p class="vol-desc">Demonstrated a wave energy harvesting project at the TECHNO exhibition, showcasing ocean-powered clean energy generation and sustainable innovation. Received an official appreciation letter from the University.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PUBLICATIONS ══ -->
+<section id="publications">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow"><span class="sec-num">07 / Publications</span></div>
+      <h2 class="sec-title" data-split>Things I've <em>written</em></h2>
+    </div>
+    <div class="pub-list reveal">
+      <div class="pub-row">
+        <div>
+          <div class="pub-title">Seas of Potential: Exploring the World of Wave Energy</div>
+          <p class="pub-desc">An overview of alternative renewable energy sources, written alongside the TECHNO wave-energy demonstration project.</p>
+        </div>
+        <span class="pub-date">2 Dec 2023</span>
+      </div>
+      <div class="pub-row">
+        <div>
+          <div class="pub-title">Breaking Down the Cause: Understanding the Roots of the Israel–Gaza Struggle</div>
+          <p class="pub-desc">An overview of the escalating conflict and deepening humanitarian crisis, appealing for dialogue, aid and diplomacy toward peaceful coexistence.</p>
+        </div>
+        <span class="pub-date">22 Jan 2024</span>
+      </div>
+      <div class="pub-row">
+        <div>
+          <div class="pub-title">Love Deserves It All — TV Advertisement Marketing Campaign</div>
+          <p class="pub-desc">A TV advertisement concept for a new phone company centred on connectivity, style and performance in mobile technology.</p>
+        </div>
+        <span class="pub-date">3 Feb 2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIAL ══ -->
+<section id="testimonial">
+  <div class="container">
+    <div class="quote-mark reveal">"</div>
+    <p class="quote-text reveal">I have had the pleasure of collaborating with Javid in both academic and professional settings, and I wholeheartedly recommend him. Javid possesses a remarkable aptitude for project management, consistently delivering exceptional results on complex batch projects and events. His attention to detail, strategic thinking, and leadership skills are second to none. What truly sets Javid apart is his unwavering commitment to excellence, paired with a strong work ethic.</p>
+    <p class="quote-attr reveal"><b>Viraj Samarasinghe</b> — Agentic AI Engineer @ Creative Software · worked with Javid on the same team</p>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow"><span class="sec-num">08 / Contact</span></div>
+      <h2 class="sec-title" data-split>Let's <em>talk</em></h2>
+    </div>
+    <div class="contact-wrap reveal">
+      <div>
+        <div class="contact-tagline">Let's build something <em>impactful</em> together.</div>
+        <p class="contact-p">
+          Whether you're looking for an engineer who understands both mechanical systems and software, a collaborator for an automation project, or someone who bridges physical and digital worlds — I'd love to connect.
+        </p>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/javidakthar/" class="c-link" target="_blank" rel="noopener">LinkedIn / in/javidakthar <span class="c-arrow">→</span></a>
+          <a href="https://github.com/Javidcod" class="c-link" target="_blank" rel="noopener">GitHub / Javidcod <span class="c-arrow">→</span></a>
+          <a href="#contact" class="c-link">Kandy District, Sri Lanka <span class="c-arrow">📍</span></a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="f-group">
+          <label class="f-label">Name</label>
+          <input class="f-input" type="text" placeholder="Your name" id="f-name" />
+        </div>
+        <div class="f-group">
+          <label class="f-label">Email</label>
+          <input class="f-input" type="email" placeholder="you@email.com" id="f-email" />
+        </div>
+        <div class="f-group">
+          <label class="f-label">Message</label>
+          <textarea class="f-textarea" placeholder="Tell me about your project or opportunity..." id="f-msg"></textarea>
+        </div>
+        <button class="btn-send" data-magnetic onclick="handleSend()">Send Message →</button>
+        <div id="form-msg">✓ Message sent! I'll get back to you soon.</div>
+      </div>
+    </div>
+  </div>
+  <span class="cp-cap">Off the clock — Sri Lanka</span>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-copy">© 2026 Muhammad Javid Akthar · Kandy District, Sri Lanka</div>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/javidakthar/" class="foot-link" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Javidcod" class="foot-link" target="_blank" rel="noopener">GitHub</a>
+    <a href="#hero" class="foot-link">↑ Top</a>
+  </div>
+</footer>
+
+<!-- ══ PROJECT OVERLAY ══ -->
+<div id="overlay">
+  <div class="overlay-panel">
+    <div class="overlay-inner" id="overlayContent"></div>
+  </div>
+  <button class="overlay-close" id="overlayClose" aria-label="Close">✕</button>
+</div>
+
+<!-- ══ SCRIPTS ══ -->
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE   = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* ═══════════════════════════ PROJECT DATA ═══════════════════════════ */
+const projects = [
+{
+  id:'01', title:"Image Processing–Driven Line Following Robot with Smart Route Optimization",
+  org:"Faculty of Engineering, University of Ruhuna", date:"Sep 2025 – Dec 2025",
+  blurb:"A vision-guided autonomous robot that maps its floor-plan into a graph and drives the Dijkstra-optimal route to any chosen destination — no human input at the junctions.",
+  tags:["Raspberry Pi 5","OpenCV","Dijkstra's Algorithm"],
+  links:[],
+  body:`<p>Designing and developing solutions for real-world use cases is never a linear process — every new calculation, observation, and engineering decision continuously reshapes the design. This project reflects that iterative process through an autonomous mobile robot focused on intelligent navigation and optimal route selection: a vision-based line-following robot capable of dynamically determining the shortest path to a selected destination using graph-based decision-making.</p>
+  <h4>Overview</h4>
+  <p>The robot uses an onboard camera to capture real-time visual input of predefined floor paths. Image processing techniques convert this visual data into a simplified graph representation of nodes and edges. Once a destination node is selected by the user, the system computes the optimal route using Dijkstra's shortest path algorithm and autonomously navigates the network by making directional decisions at each junction.</p>
+  <h4>Technologies &amp; Tools</h4>
+  <ul><li>Vision-based image processing for path detection</li><li>Raspberry Pi 5 Model B for real-time processing</li><li>Pi Camera Module 2 for visual input</li><li>Line-following and junction-decision control algorithms</li><li>Graph theory-based route optimization</li><li>4WD robotic chassis with DC motors and lithium-ion battery system</li></ul>
+  <h4>Potential Applications</h4>
+  <ul><li>Automated Guided Vehicles (AGVs) for warehouse and industrial logistics</li><li>Conceptual models for GPS-based route optimization systems</li></ul>
+  <p><strong>Key learning outcome:</strong> real-world engineering problem solving through iterative design.</p>`
+},
+{
+  id:'02', title:"Automated Sesame Roll Cutter Machine",
+  org:"Dept. of Mechanical & Manufacturing Engineering, University of Ruhuna", date:"Apr 2025",
+  blurb:"A PLC-controlled food-manufacturing line that automates feeding, mixing, roll-forming, cutting and packaging with full safety interlocks.",
+  tags:["PLC Programming","Pneumatics","Industry 4.0"],
+  links:[],
+  body:`<p>A group project powered by a PLC-based control system integrated with pneumatic actuators, capacitive sensors, inductive sensors, and photoelectric sensors, ensuring real-time precision and automation.</p>
+  <h4>Features</h4>
+  <ul><li>Intelligent material feeding (sesame and jaggery)</li><li>Automated mixing and roll forming</li><li>High-precision pneumatic cutting system</li><li>Fully synchronized packaging line</li><li>Safety mechanisms including E-stops, alarms, and overfill protection</li></ul>
+  <h4>Outcomes</h4>
+  <ul><li>Uniform product quality</li><li>Higher production efficiency</li><li>Enhanced food safety compliance</li></ul>
+  <p>The project bridged traditional food processing with Industry 4.0 innovations, under the guidance of Dr. Madhuka Priyashan.</p>`
+},
+{
+  id:'03', title:"Milk Homogenizer Machine",
+  org:"ME5303 – Mechanical Engineering Design, University of Ruhuna", date:"Jan 2025 – Apr 2025",
+  blurb:"A low-cost, energy-efficient milk homogenizer engineered and validated end-to-end in SOLIDWORKS for small to medium-scale dairy use.",
+  tags:["SOLIDWORKS","CAD","Mechanical Design"],
+  links:[{label:"View design report", href:"https://drive.google.com/file/d/1QIQhJPJGTQYnBA86-Vb0Q4G0JoXbbO2p/view?usp=sharing"}],
+  body:`<p>A low-cost, energy-efficient milk homogenizer machine developed for the ME5303 – Mechanical Engineering Design module.</p>
+  <h4>Design Focus</h4>
+  <ul><li>Uniform fat distribution through mechanical and cavitation-based homogenization</li><li>Durability and ease of maintenance</li><li>Energy efficiency to minimize operational cost</li><li>Safe and hygienic operation, suitable for small to medium-scale dairy use</li><li>CAD modeling, stress analysis and performance validation using SOLIDWORKS</li></ul>
+  <p>Engineering challenges addressed included pressure and flow calculations, material selection, gear and pump design, and ergonomics — all geared toward improving consistency and quality in milk processing.</p>`
+},
+{
+  id:'04', title:"Smart Parking Management System",
+  org:"Dept. of Mechanical & Manufacturing Engineering, University of Ruhuna", date:"Feb 2025 – Mar 2025",
+  blurb:"A CNN vehicle-classifier and OpenCV slot detector that automates gate access and shows live parking availability.",
+  tags:["TensorFlow","OpenCV","Embedded Systems"],
+  links:[{label:"View on GitHub", href:"https://github.com/Javidcod/SMART-PARKING-MANAGEMENT-AUTOMATED-VEHICLE-CLASSIFICATION-AND-GATING-SYSTEM-.git"}],
+  body:`<p>Module final project combining machine learning and embedded systems to streamline vehicle entry and monitor parking slot availability in real time.</p>
+  <h4>Key Highlights</h4>
+  <ul><li>Vehicle type identification using a CNN model built with TensorFlow (~3K images)</li><li>ESP32-CAM captures front-facing images at the entrance</li><li>OpenCV-based slot detection using a smartphone camera and IP stream</li><li>Contour detection marks slots as red (occupied) or green (vacant)</li><li>Arduino Mega/Uno manages gate control and LCD displays</li><li>Servo motors (SG90) open gates based on detected vehicle type</li><li>Real-time feedback displayed on LCD1602, powered by 18650 Li-ion batteries</li></ul>
+  <h4>My Role</h4>
+  <p>Contributed to training the ML model, worked on image processing techniques, and helped fabricate the setup. Vehicles were classified into three categories and directed accordingly through a gate sorting system.</p>
+  <h4>Challenges</h4>
+  <ul><li>Accuracy drops in low light</li><li>Dependency on stable Wi-Fi for the IP camera feed</li><li>Dataset scope can be expanded for better generalization</li></ul>`
+},
+{
+  id:'05', title:"Magnetic Levitation — Control Systems Projects",
+  org:"Dept. of Mechanical & Manufacturing Engineering, University of Ruhuna", date:"Nov 2024 – Jan 2025",
+  blurb:"Two control-systems studies — PID-tuned magnetic levitation and a multi-variable control system — built and simulated in Simulink.",
+  tags:["PID Control","Simulink","MATLAB"],
+  links:[],
+  body:`<h4>Project 1 — Magnetic Levitation System Control</h4>
+  <p>Simulation and control of an electromagnetic levitation system, applying PID controllers and tuning the system under various external forces and noise conditions.</p>
+  <ul><li>Practical experience in PID control tuning (proportional, derivative, integral) for stability</li><li>Studied the impact of noise on system performance and applied noise filters to improve response</li><li>Addressed real-world simulation challenges including solver convergence and model simplification</li><li>Improved system behaviour by optimizing gains and using adaptive control techniques</li></ul>
+  <h4>Project 2 — Multi-Variable Control System</h4>
+  <p>Designed and analyzed a multi-variable control system for dynamic and static conditions, focused on optimizing control parameters and system response.</p>
+  <ul><li>Deeper understanding of modeling and simulating real-world systems</li><li>Improved Simulink skills for real-time system tuning and testing</li><li>Applied adaptive control for better performance under varying conditions</li><li>Explored techniques for improving system stability and response times</li></ul>`
+},
+{
+  id:'06', title:"Panawatta Rubber Processing Centre — Case Study",
+  org:"Process Planning & Control module, University of Ruhuna", date:"Dec 2024 – Jan 2025",
+  blurb:"A Value-Stream-Mapping-led audit of a rubber-processing SME's production line, from latex collection to export.",
+  tags:["Value Stream Mapping","Lean","Facility Layout"],
+  links:[],
+  body:`<p>Conducted for the Process Planning &amp; Control module: a real-world case study at the Panawatta Rubber Processing Centre, a long-standing SME serving both local and international markets. The project analyzed and improved the facility's entire production system — from latex collection to final export — using Value Stream Mapping (VSM), CORELAP layout design, and lean principles.</p>
+  <h4>Key Observations</h4>
+  <ul><li>Seasonal raw material shortages</li><li>Manual handling and high transportation effort</li><li>Outdated machinery limiting throughput</li><li>No digital inventory or planning systems</li><li>Inefficient layout and poor space utilization</li></ul>
+  <h4>Proposed Solutions</h4>
+  <ul><li>Introducing ERP and APS systems for smarter planning</li><li>Installing automated conveyors and relocating drying rooms</li><li>Applying cellular layout and job rotation for workforce flexibility</li><li>Leveraging lean manufacturing tools such as 5S, Kaizen and JIT</li><li>Upgrading machinery for higher output and lower energy consumption</li></ul>
+  <p>These changes aim to boost overall efficiency, reduce waste, and future-proof the centre's operations, transforming it into a competitive, sustainable SME in the rubber industry.</p>`
+},
+{
+  id:'07', title:"Chiller Efficiency Improvement",
+  org:"Brandix — Project 06", date:"Jun 2024 – Sep 2024",
+  blurb:"An audit of Brandix's chiller system — 50% of the facility's total electricity draw — proposing external-system upgrades to cut consumption.",
+  tags:["VFD","Energy Efficiency","Industrial Audit"],
+  links:[],
+  body:`<p><strong>Problem:</strong> the facility's chiller system consumes 50% of total electricity; the team was tasked with reducing this consumption.</p>
+  <p><strong>Observations:</strong> the current chiller (SMARTD) already operates at maximum efficiency, so focus shifted to improving external systems.</p>
+  <h4>Suggestions</h4>
+  <ul><li><strong>Cooling towers:</strong> add coolant to reduce the chiller's cooling load</li><li><strong>Water flow:</strong> replace existing pallets with larger ones in cooling towers to enhance water flow stages</li><li><strong>VFD upgrade:</strong> upgrade the Variable Frequency Drive to optimize performance</li></ul>
+  <p><strong>Status:</strong> completed, but not yet implemented.</p>`
+},
+{
+  id:'08', title:"Automatic Channel Changing Pump System",
+  org:"Brandix — Project 01", date:"Jul 2024 – Aug 2024",
+  blurb:"A solenoid-valve and pressure-switch system that automates fire-reservoir filling, removing manual overflow risk.",
+  tags:["Electronics","Automation","Feasibility Study"],
+  links:[],
+  body:`<p><strong>Problem:</strong> filling the fire reservoir manually from a tube well risks overflow due to human error. The low pressure needed to pump water into the reservoir also requires shutting off other water systems until it is filled.</p>
+  <h4>Solution</h4>
+  <ol><li><strong>Automatic solenoid valve</strong> — installed at the junction where piping splits into two channels: channel 1 for daily-use water (e.g. cooking) and channel 2 for the fire reservoir. An electronic solenoid switch ensures precise and efficient control.</li><li><strong>Pressure switch</strong> — activates when reservoir pressure drops, signalling the solenoid valve to redirect water until optimal pressure is restored.</li></ol>
+  <p>The system automates water flow management, preventing overflows and optimizing water usage.</p>`
+},
+{
+  id:'09', title:"Machine Inventory Location Database System",
+  org:"Brandix — Project 02", date:"Jul 2024 – Aug 2024",
+  blurb:"An Excel/Power BI dashboard tracking 3,000+ machines in real time to cut Preprocessing Zone setup delays.",
+  tags:["Microsoft Excel","Power BI","Process Improvement"],
+  links:[],
+  body:`<p><strong>Problem:</strong> the Engineering division faced delays in the Preprocessing Zone (PPZ) due to inefficiencies in machine setup for different styles, extending preprocessing times.</p>
+  <p><strong>Solution:</strong> a machine inventory database system tracking the location, status and operation of each machine, reducing downtime and streamlining setup.</p>
+  <h4>Procedure</h4>
+  <ul><li>Excel-based dashboard linked to MIMS, providing real-time data on 3,000+ machines</li><li>User-friendly search to quickly find machine locations, operations and convention kits by inputting style requirements</li></ul>
+  <p>The system significantly improved the efficiency of the Engineering division, cutting delays and boosting productivity.</p>`
+},
+{
+  id:'10', title:"Electrical System Facility Management",
+  org:"Brandix — Project 03", date:"Jun 2024 – Jul 2024",
+  blurb:"QR-code and Power Apps facility tracking that replaced manual record-keeping across chillers, generators, fire pumps and water treatment.",
+  tags:["Power Apps","QR Systems","Data Analysis"],
+  links:[],
+  body:`<p><strong>Problem:</strong> the facility relied on manual record-keeping, which conflicted with its zero-carbon goals; modernizing the process was essential.</p>
+  <p><strong>Solution:</strong> a system using QR codes and Power Apps to streamline data entry for key facilities including chillers, generators, fire pumps and water treatment, eliminating manual data input.</p>
+  <h4>Implementation</h4>
+  <ul><li>QR codes created for each facility for quick data access</li><li>Customized Power Apps forms developed for various utilities</li><li>Fully adopted after a successful one-week trial</li></ul>
+  <h4>Electricity Dashboard Features</h4>
+  <ul><li>Sum of CEB power — monitors overall power usage</li><li>Consumed power of chillers and compressors — tracks facilities using 50% of total electricity</li><li>Consumed power of production line and main panel — insights into production-related consumption</li></ul>
+  <p><strong>Status:</strong> completed and in use since June 2024.</p>`
+},
+{
+  id:'11', title:"Microsoft Excel-Based Implementations for Presetting",
+  org:"Brandix — Project 05", date:"Jun 2024 – Jul 2024",
+  blurb:"A digitized machine database and workflow redesign that resolved five recurring causes of Pre-Preparation Zone setup delays.",
+  tags:["Microsoft Excel","Problem Solving","Process Design"],
+  links:[],
+  body:`<p><strong>Problem:</strong> the Pre-Preparation Zone (PPZ) faced significant delays in machine setup, impacting overall facility efficiency.</p>
+  <h4>Challenges Identified</h4>
+  <ol><li>Daily tasks often assigned without prior notice</li><li>Mechanics handling time-consuming paperwork while repairing machines</li><li>Delays due to unavailability of tools, parts and proper documentation</li><li>Frequent changes in design/layout during the process</li><li>Incomplete machine maintenance records</li></ol>
+  <h4>Solutions Implemented</h4>
+  <ul><li><strong>Intern management:</strong> interns manage paperwork and deliver spare parts</li><li><strong>Streamlined parts availability:</strong> parts prepped based on layout requirements before the presetting stage</li><li><strong>Reduced design changes:</strong> minimized mid-process design changes</li><li><strong>Dedicated mechanics:</strong> specific mechanics assigned to each line during presetting</li><li><strong>Enhanced communication:</strong> real-time updates via a digital system</li><li><strong>Digital machine database:</strong> machine database developed and machine setting schedule digitalized</li></ul>
+  <p><strong>Outcome:</strong> improved overall efficiency and successful implementation of a machine location system. Fully implemented and successful.</p>`
+},
+{
+  id:'12', title:"Hydro Paddock Stand",
+  org:"Dept. of Mechanical & Manufacturing Engineering, University of Ruhuna", date:"Feb 2024 – May 2024",
+  blurb:"A simulation-optimized motorcycle paddock stand engineered for effortless cleaning and rider safety.",
+  tags:["SOLIDWORKS","Simulation","Product Design"],
+  links:[],
+  body:`<p>A paddock stand for motorcycles designed to enhance maintenance and safety, developed using advanced simulation to streamline the cleaning process while prioritizing rider safety.</p>
+  <h4>Key Features</h4>
+  <ul><li><strong>Effortless cleaning:</strong> provides stable support, allowing easy access to every part of the motorcycle's tyres</li><li><strong>Enhanced safety:</strong> stability and durability optimized through rigorous simulation for the safety of both rider and motorcycle</li><li><strong>Innovative design:</strong> sleek design that integrates into any garage or workshop environment</li></ul>
+  <p>Simulation techniques were used to analyze weight distribution, stability and ergonomic design — a data-driven approach that let the stand's configuration be fine-tuned for optimal performance and user experience.</p>
+  <h4>Benefits</h4>
+  <ul><li><strong>Efficiency:</strong> swift and thorough cleaning sessions</li><li><strong>Reliability:</strong> built for long-term durability</li><li><strong>Environmental impact:</strong> facilitating regular maintenance prolongs motorcycle lifespan, reducing premature replacements</li></ul>`
+},
+{
+  id:'13', title:"Edison Screw Bulb Remover",
+  org:"Dept. of Mechanical & Manufacturing Engineering, University of Ruhuna", date:"Oct 2023 – Jan 2024",
+  blurb:"A tool that removes Edison screw bulbs safely and without extra equipment, cutting the risk of electric shock.",
+  tags:["Product Design","SOLIDWORKS Visualize","Safety"],
+  links:[],
+  body:`<p>A tool developed in response to the need for a safer, more efficient way to remove Edison screw bulbs, eliminating reliance on additional equipment and reducing the risk of electric shock.</p>
+  <h4>Key Features</h4>
+  <ul><li><strong>Effortless removal:</strong> swift and easy removal of Edison screw bulbs without external tools</li><li><strong>Safety first:</strong> minimizes the risk of electric shocks</li><li><strong>Universal compatibility:</strong> works with a variety of Edison screw bulb sizes</li><li><strong>Easy mechanisms:</strong> readily understood mechanisms</li></ul>
+  <p><strong>Target audience:</strong> homeowners, maintenance professionals and DIY enthusiasts seeking a hassle-free and safe method for changing light bulbs.</p>
+  <p><strong>Goal:</strong> enhance user experience by streamlining the removal process with safety and efficiency, at an affordable cost accessible to everyone.</p>`
+},
+{
+  id:'14', title:"Balancing Pendulum under the Action of 1 DOF",
+  org:"Dept. of Mechanical & Manufacturing Engineering, University of Ruhuna", date:"Sep 2023 – Nov 2023",
+  blurb:"A SOLIDWORKS-to-MATLAB study of single-degree-of-freedom pendulum dynamics, exploring force interactions to achieve balance.",
+  tags:["MATLAB","Simulink","SOLIDWORKS"],
+  links:[],
+  body:`<p>A project spanning SOLIDWORKS modeling through MATLAB simulation, exploring linear and angular displacement, velocity and acceleration. Investigated 1-degree-of-freedom pendulum dynamics with the goal of achieving balance through analysis of force interactions.</p>`
+}
+];
+
+/* ═══════════════════════════ RENDER PROJECT GRID ═══════════════════════════ */
+const grid = document.getElementById('projectsGrid');
+const cursorEl = document.getElementById('cursor');
+projects.forEach(p => {
+  const card = document.createElement('button');
+  card.className = 'proj-card';
+  card.setAttribute('data-id', p.id);
+  card.innerHTML = `
+    <div class="proj-top"><span class="proj-num">${p.id} / ${String(projects.length).padStart(2,'0')}</span><span class="proj-arrow">↗</span></div>
+    <h3 class="proj-title">${p.title}</h3>
+    <p class="proj-blurb">${p.blurb}</p>
+    <div class="proj-foot">
+      <div class="proj-tags">${p.tags.map(t => `<span class="proj-tag">${t}</span>`).join('')}</div>
+      <span class="proj-date">${p.date}</span>
+    </div>`;
+  card.addEventListener('click', () => openProject(p.id));
+
+  /* 3D tilt + spotlight */
+  if (FINE && window.gsap && !REDUCE) {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', px*100 + '%');
+      card.style.setProperty('--my', py*100 + '%');
+      gsap.to(card, { rotateY:(px-.5)*9, rotateX:(.5-py)*9, transformPerspective:900, duration:.4, ease:'power2.out' });
+    });
+    card.addEventListener('mouseleave', () => gsap.to(card, { rotateX:0, rotateY:0, duration:.6, ease:'power3.out' }));
+  }
+  /* cursor OPEN state */
+  if (FINE) {
+    card.addEventListener('mouseenter', () => cursorEl && cursorEl.classList.add('hover','open'));
+    card.addEventListener('mouseleave', () => cursorEl && cursorEl.classList.remove('hover','open'));
+  }
+  grid.appendChild(card);
+});
+
+/* ═══════════════════════════ HORIZONTAL SCROLLER ═══════════════════════════ */
+(function initScroller(){
+  const track = document.getElementById('projectsGrid');
+  const prev = document.getElementById('workPrev');
+  const next = document.getElementById('workNext');
+  if (!track) return;
+  const step = () => { const c = track.querySelector('.proj-card'); return (c ? c.getBoundingClientRect().width : 340) + 1; };
+  const update = () => {
+    if (!prev || !next) return;
+    const max = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max;
+  };
+  if (prev && next) {
+    prev.addEventListener('click', () => track.scrollBy({ left:-step()*1.6, behavior:'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step()*1.6, behavior:'smooth' }));
+  }
+  track.addEventListener('scroll', update, { passive:true });
+  window.addEventListener('resize', update);
+  /* vertical wheel → horizontal scroll (release to page at the ends) */
+  track.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const max = track.scrollWidth - track.clientWidth - 1;
+    if ((track.scrollLeft <= 0 && e.deltaY < 0) || (track.scrollLeft >= max && e.deltaY > 0)) return;
+    track.scrollLeft += e.deltaY;
+    e.preventDefault();
+  }, { passive:false });
+  setTimeout(update, 400);
+})();
+
+/* ═══════════════════════════ OVERLAY LOGIC ═══════════════════════════ */
+const overlay = document.getElementById('overlay');
+const overlayContent = document.getElementById('overlayContent');
+
+function openProject(id){
+  const p = projects.find(x => x.id === id);
+  if(!p) return;
+  overlayContent.innerHTML = `
+    <div class="overlay-meta">${p.org} · ${p.date}</div>
+    <h2 class="overlay-title">${p.title}</h2>
+    <div class="overlay-tags">${p.tags.map(t => `<span class="proj-tag">${t}</span>`).join('')}</div>
+    ${p.links.length ? `<div class="overlay-links">${p.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label} →</a>`).join('')}</div>` : ''}
+    <div class="overlay-body">${p.body}</div>`;
+  overlay.classList.add('open');
+  document.body.classList.add('lock');
+  if(window.lenis) lenis.stop();
+  overlay.scrollTop = 0;
+  if (window.gsap && !REDUCE) {
+    gsap.fromTo(overlayContent.children,
+      { opacity:0, y:26 },
+      { opacity:1, y:0, duration:.6, ease:'power3.out', stagger:.05, delay:.15 });
+  }
+}
+function closeProject(){
+  overlay.classList.remove('open');
+  document.body.classList.remove('lock');
+  if(window.lenis) lenis.start();
+}
+document.getElementById('overlayClose').addEventListener('click', closeProject);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeProject(); });
+overlay.addEventListener('click', e => { if(e.target === overlay) closeProject(); });
+
+/* ═══════════════════════════ LENIS ═══════════════════════════ */
+let lenis;
+if (window.Lenis && !REDUCE) {
+  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  window.lenis = lenis;
+  function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+}
+
+/* ═══════════════════════════ SCROLL PROGRESS ═══════════════════════════ */
+const progressEl = document.getElementById('progress');
+function updateProgress(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = h > 0 ? window.scrollY / h : 0;
+  progressEl.style.transform = 'scaleX(' + p + ')';
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+}
+if (lenis) lenis.on('scroll', updateProgress);
+window.addEventListener('scroll', updateProgress, { passive:true });
+updateProgress();
+
+/* ═══════════════════════════ GSAP / SCROLLTRIGGER ═══════════════════════════ */
+function playIntro(){
+  if (!(window.gsap && window.ScrollTrigger)) {
+    document.querySelectorAll('.reveal').forEach(el => el.style.opacity = 1);
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  if (lenis) lenis.on('scroll', ScrollTrigger.update);
+
+  /* Split hero name into chars */
+  let heroChars = [];
+  if (window.SplitType) {
+    document.querySelectorAll('.hero-name .line').forEach(line => {
+      const s = new SplitType(line, { types:'chars' });
+      heroChars = heroChars.concat(s.chars);
+    });
+  }
+
+  const tl = gsap.timeline();
+  if (heroChars.length) {
+    gsap.set(heroChars, { yPercent:110 });
+    tl.to(heroChars, { yPercent:0, duration:.9, ease:'power4.out', stagger:.02 }, 0);
+  }
+  tl.from('.hero-bg', { opacity:0, scale:1.14, duration:1.5, ease:'power3.out' }, 0)
+    .from('.hero-veil', { opacity:0, duration:1.2 }, 0)
+    .from('.hero-eyebrow', { opacity:0, y:12, duration:.6 }, .2)
+    .from('.hero-role-row', { opacity:0, y:16, duration:.7 }, .6)
+    .from('.hero-bottom', { opacity:0, y:16, duration:.7 }, .75)
+    .from('.scroll-cue', { opacity:0, duration:.6 }, .9);
+
+  /* Section title char reveal */
+  if (window.SplitType) {
+    document.querySelectorAll('[data-split]').forEach(title => {
+      const s = new SplitType(title, { types:'chars' });
+      gsap.fromTo(s.chars, { opacity:0, y:34 }, {
+        opacity:1, y:0, duration:.7, ease:'power3.out', stagger:.02,
+        scrollTrigger:{ trigger:title, start:'top 85%' }
+      });
+    });
+  }
+
+  /* Reveal blocks — fade + rise + blur */
+  gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.fromTo(el, { opacity:0, y:40, filter:'blur(10px)' }, {
+      opacity:1, y:0, filter:'blur(0px)', duration:1, ease:'power3.out',
+      scrollTrigger:{ trigger:el, start:'top 88%' }
+    });
+  });
+
+  /* Project card stagger */
+  gsap.fromTo('.proj-card', { opacity:0, y:26, scale:.97 }, {
+    opacity:1, y:0, scale:1, duration:.6, ease:'power2.out', stagger:.05,
+    scrollTrigger:{ trigger:'#projectsGrid', start:'top 85%' }
+  });
+
+  /* Parallax band */
+  if (document.getElementById('pbImg')) {
+    gsap.fromTo('#pbImg', { yPercent:-12 }, {
+      yPercent:12, ease:'none',
+      scrollTrigger:{ trigger:'#parallaxBand', start:'top bottom', end:'bottom top', scrub:true }
+    });
+  }
+
+  /* Timeline growing line */
+  const tlLine = document.getElementById('tlLine');
+  if (tlLine) {
+    gsap.fromTo(tlLine, { scaleY:0 }, {
+      scaleY:1, ease:'none',
+      scrollTrigger:{ trigger:'.timeline', start:'top 70%', end:'bottom 80%', scrub:true }
+    });
+  }
+
+  /* Count-up numbers */
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = +el.dataset.count, suffix = el.dataset.suffix || '';
+    ScrollTrigger.create({
+      trigger: el, start:'top 90%', once:true,
+      onEnter: () => {
+        const obj = { v:0 };
+        gsap.to(obj, { v:target, duration:1.6, ease:'power2.out',
+          onUpdate: () => { el.textContent = Math.floor(obj.v) + suffix; },
+          onComplete: () => { el.textContent = target + suffix; } });
+      }
+    });
+  });
+
+  ScrollTrigger.refresh();
+}
+
+/* ═══════════════════════════ CUSTOM CURSOR ═══════════════════════════ */
+function initCursor(){
+  if (!FINE || !window.gsap) return;
+  document.documentElement.classList.add('cursor-active');
+  const cur = document.getElementById('cursor');
+  const dot = document.getElementById('cursor-dot');
+  const glow = document.getElementById('cursorGlow');
+  gsap.set([cur, dot, glow], { xPercent:-50, yPercent:-50 });
+  const cx = gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}), cy = gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
+  const dx = gsap.quickTo(dot,'x',{duration:.08}),               dy = gsap.quickTo(dot,'y',{duration:.08});
+  const gx = gsap.quickTo(glow,'x',{duration:.7,ease:'power2'}), gy = gsap.quickTo(glow,'y',{duration:.7,ease:'power2'});
+  window.addEventListener('mousemove', e => {
+    cx(e.clientX); cy(e.clientY); dx(e.clientX); dy(e.clientY); gx(e.clientX); gy(e.clientY);
+  });
+  document.querySelectorAll('a, button, .fact-row, .skill-chip, .c-link').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('hover','open'));
+  });
+}
+
+/* ═══════════════════════════ MAGNETIC BUTTONS ═══════════════════════════ */
+function initMagnetic(){
+  if (!FINE || !window.gsap || REDUCE) return;
+  document.querySelectorAll('[data-magnetic]').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
+      gsap.to(btn, { x:x*.4, y:y*.4, duration:.4, ease:'power2.out' });
+    });
+    btn.addEventListener('mouseleave', () => gsap.to(btn, { x:0, y:0, duration:.6, ease:'elastic.out(1,.4)' }));
+  });
+}
+
+/* ═══════════════════════════ MOUSE PARALLAX (hero) ═══════════════════════════ */
+function initParallax(){
+  if (!FINE || !window.gsap || REDUCE) return;
+  window.addEventListener('mousemove', e => {
+    const x = (e.clientX/window.innerWidth - .5), y = (e.clientY/window.innerHeight - .5);
+    gsap.to('.hero-bg', { x:x*-24, y:y*-16, scale:1.06, duration:1, ease:'power2.out' });
+    gsap.to('.hero-name', { x:x*14, duration:.8, ease:'power2.out' });
+  });
+}
+
+/* ═══════════════════════════ THREE.JS 3D BACKGROUND ═══════════════════════════ */
+function initThree(){
+  const canvas = document.getElementById('bg-canvas');
+  if (!window.THREE || !canvas || REDUCE) return;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x0c0c0b, 0.055);
+  const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 120);
+  camera.position.z = 14;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+  const group = new THREE.Group(); scene.add(group);
+  const colors = [0xECD06F, 0xF3E09A, 0xE6C24E];
+  const geos = [
+    new THREE.IcosahedronGeometry(2,0),
+    new THREE.TorusGeometry(1.5,0.5,10,22),
+    new THREE.DodecahedronGeometry(1.7,0),
+    new THREE.OctahedronGeometry(1.9,0),
+    new THREE.TorusKnotGeometry(1.1,0.34,64,8)
+  ];
+  const shapes = [];
+  for (let i=0;i<10;i++){
+    const g = geos[i % geos.length];
+    const m = new THREE.MeshBasicMaterial({ color:colors[i%colors.length], wireframe:true, transparent:true, opacity:0.16 });
+    const mesh = new THREE.Mesh(g, m);
+    mesh.position.set((Math.random()-.5)*24, (Math.random()-.5)*15, (Math.random()-.5)*10 - 3);
+    mesh.scale.setScalar(0.55 + Math.random()*0.9);
+    mesh.rotation.set(Math.random()*3, Math.random()*3, 0);
+    mesh.userData.rs = { x:(Math.random()-.5)*0.004, y:(Math.random()-.5)*0.004 };
+    group.add(mesh); shapes.push(mesh);
+  }
+  /* particle field */
+  const pcount = 640, pos = new Float32Array(pcount*3);
+  for (let i=0;i<pcount;i++){ pos[i*3]=(Math.random()-.5)*44; pos[i*3+1]=(Math.random()-.5)*28; pos[i*3+2]=(Math.random()-.5)*26; }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  const points = new THREE.Points(pg, new THREE.PointsMaterial({ color:0xF3E09A, size:0.05, transparent:true, opacity:0.5 }));
+  scene.add(points);
+
+  let mx=0, my=0, visible=true;
+  window.addEventListener('mousemove', e => { mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); });
+  window.addEventListener('resize', () => {
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+
+  const clock = new THREE.Clock();
+  function loop(){
+    requestAnimationFrame(loop);
+    if (!visible) return;
+    const t = clock.getElapsedTime();
+    group.rotation.y = t*0.04; group.rotation.x = Math.sin(t*0.1)*0.1;
+    shapes.forEach(m => { m.rotation.x += m.userData.rs.x; m.rotation.y += m.userData.rs.y; });
+    points.rotation.y = t*0.02;
+    camera.position.x += ((mx*6) - camera.position.x)*0.04;
+    camera.position.y += ((-my*4) - camera.position.y)*0.04;
+    camera.lookAt(scene.position);
+    renderer.render(scene, camera);
+  }
+  loop();
+}
+
+/* ═══════════════════════════ NAV ═══════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(!target) return;
+    e.preventDefault();
+    if(lenis) lenis.scrollTo(target, { offset:-70 });
+    else target.scrollIntoView({ behavior:'smooth' });
+    const ul = document.querySelector('.nav-links'); if (ul) ul.style.display = '';
+  });
+});
+document.getElementById('menuBtn').addEventListener('click', () => {
+  const ul = document.querySelector('.nav-links');
+  if (ul.style.display === 'flex') { ul.style.display = ''; }
+  else {
+    ul.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:rgba(12,12,11,.96);backdrop-filter:blur(18px);padding:1.5rem 1.75rem;gap:1.3rem;border-bottom:1px solid var(--line);z-index:998;';
+  }
+});
+
+/* ═══════════════════════════ CONTACT FORM ═══════════════════════════ */
+function handleSend(){
+  const n = document.getElementById('f-name').value.trim();
+  const e = document.getElementById('f-email').value.trim();
+  const m = document.getElementById('f-msg').value.trim();
+  if (!n || !e || !m) { alert('Please fill in all fields.'); return; }
+  const msg = document.getElementById('form-msg');
+  msg.style.display = 'block';
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-email').value = '';
+  document.getElementById('f-msg').value = '';
+  setTimeout(() => { msg.style.display = 'none'; }, 4000);
+}
+
+/* ═══════════════════════════ LOADER + BOOT ═══════════════════════════ */
+(function boot(){
+  const loader = document.getElementById('loader');
+  const lFill = document.getElementById('lFill');
+  const lPct  = document.getElementById('lPct');
+  let prog = 0, done = false;
+
+  function finish(){
+    if (done) return; done = true;
+    if (window.gsap) {
+      gsap.to(loader, { opacity:0, duration:.6, ease:'power2.inOut', onComplete:()=>{ loader.style.display='none'; } });
+    } else {
+      loader.style.display = 'none';
+    }
+    document.body.classList.remove('loading');
+    initThree();
+    initCursor();
+    initMagnetic();
+    initParallax();
+    playIntro();
+  }
+
+  const timer = setInterval(() => {
+    prog += Math.random()*16 + 4;
+    if (prog >= 100) { prog = 100; clearInterval(timer); }
+    lFill.style.width = prog + '%';
+    lPct.textContent = Math.floor(prog) + '%';
+    if (prog >= 100) setTimeout(finish, 250);
+  }, 130);
+
+  window.addEventListener('load', () => { prog = Math.max(prog, 92); });
+  setTimeout(finish, 4200); /* safety net */
+})();
+</script>
+</body>
+</html>
